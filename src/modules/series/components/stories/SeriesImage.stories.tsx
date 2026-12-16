@@ -2,7 +2,7 @@ import preview from '../../../../../.storybook/preview'
 import { Card } from '@/components/ui/Card'
 import { SeriesImage } from '@/modules/series/components/SeriesImage'
 import { seriesSummary, seriesWithoutImage } from './series-story-data'
-import './series-image.stories.css'
+import './series.stories.css'
 
 const meta = preview.meta({
   component: SeriesImage,
@@ -16,7 +16,7 @@ export const Available = meta.story({
     className: 'series-card__image',
   },
   render: (args) => (
-    <Card className="series-card story-series-image-frame">
+    <Card className="series-card story-series-frame">
       <SeriesImage {...args} />
     </Card>
   ),
@@ -29,7 +29,7 @@ export const Fallback = meta.story({
     className: 'series-card__image',
   },
   render: (args) => (
-    <Card className="series-card story-series-image-frame">
+    <Card className="series-card story-series-frame">
       <SeriesImage {...args} />
     </Card>
   ),
