@@ -257,7 +257,8 @@ input {
 }
 
 .series-search {
-  max-width: 720px;
+  width: min(100%, 640px);
+  margin-inline: auto;
   margin-bottom: 40px;
 }
 
@@ -268,7 +269,7 @@ input {
 }
 
 .series-search__controls {
-  max-width: 720px;
+  width: 100%;
 }
 
 .series-grid {

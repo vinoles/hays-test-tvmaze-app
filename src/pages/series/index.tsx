@@ -43,9 +43,6 @@ export function SeriesIndexPage() {
 
   return (
     <>
-      <section className="page-heading">
-        <p className="eyebrow">Catálogo de series</p>
-      </section>
       <SeriesSearch value={query} onChange={handleQueryChange} />
       {isLoading ? <LoadingState label="Buscando series" /> : null}
       {error ? <ErrorState message={error} onRetry={retry} /> : null}
