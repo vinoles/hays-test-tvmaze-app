@@ -4,7 +4,6 @@ import { Input } from '@/components/ui/Input'
 
 const meta = preview.meta({
   component: Input,
-  tags: ['ai-generated'],
 })
 
 export const Empty = meta.story({

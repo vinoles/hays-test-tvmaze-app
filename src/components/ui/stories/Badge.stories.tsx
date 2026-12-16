@@ -3,7 +3,6 @@ import { Badge } from '@/components/ui/Badge'
 
 const meta = preview.meta({
   component: Badge,
-  tags: ['ai-generated'],
 })
 
 export const Genre = meta.story({

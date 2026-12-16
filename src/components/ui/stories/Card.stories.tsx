@@ -7,7 +7,6 @@ import './card.stories.css'
 
 const meta = preview.meta({
   component: Card,
-  tags: ['ai-generated'],
 })
 
 export const Default = meta.story({

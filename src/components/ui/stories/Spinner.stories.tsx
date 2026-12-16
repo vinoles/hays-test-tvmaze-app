@@ -3,7 +3,6 @@ import { Spinner } from '@/components/ui/Spinner'
 
 const meta = preview.meta({
   component: Spinner,
-  tags: ['ai-generated'],
 })
 
 export const Default = meta.story({

@@ -4,7 +4,6 @@ import { seriesSummary } from './series-story-data'
 
 const meta = preview.meta({
   component: SeriesGenres,
-  tags: ['ai-generated'],
 })
 
 export const MultipleGenres = meta.story({

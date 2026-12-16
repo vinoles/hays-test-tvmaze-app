@@ -4,7 +4,6 @@ import { fn } from 'storybook/test'
 
 const meta = preview.meta({
   component: SeriesPagination,
-  tags: ['ai-generated'],
   args: { onPageChange: fn(), onPageSizeChange: fn() },
 })
 

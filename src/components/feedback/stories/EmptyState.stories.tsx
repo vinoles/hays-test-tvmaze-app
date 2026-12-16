@@ -3,7 +3,6 @@ import { EmptyState } from '@/components/feedback/EmptyState'
 
 const meta = preview.meta({
   component: EmptyState,
-  tags: ['ai-generated'],
 })
 
 export const NoResults = meta.story({

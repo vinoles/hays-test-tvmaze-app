@@ -4,7 +4,6 @@ import { ErrorState } from '@/components/feedback/ErrorState'
 
 const meta = preview.meta({
   component: ErrorState,
-  tags: ['ai-generated'],
 })
 
 export const WithRetry = meta.story({

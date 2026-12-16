@@ -4,7 +4,6 @@ import { seriesDetail, seriesWithoutImage } from './series-story-data'
 
 const meta = preview.meta({
   component: SeriesDetail,
-  tags: ['ai-generated'],
 })
 
 export const Complete = meta.story({

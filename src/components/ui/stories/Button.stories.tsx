@@ -6,7 +6,6 @@ const onClick = fn()
 
 const meta = preview.meta({
   component: Button,
-  tags: ['ai-generated'],
   args: { onClick },
 })
 

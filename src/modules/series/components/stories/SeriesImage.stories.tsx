@@ -6,7 +6,6 @@ import './series.stories.css'
 
 const meta = preview.meta({
   component: SeriesImage,
-  tags: ['ai-generated'],
 })
 
 export const Available = meta.story({

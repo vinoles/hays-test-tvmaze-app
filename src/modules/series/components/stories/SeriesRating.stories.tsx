@@ -4,7 +4,6 @@ import { seriesSummary } from './series-story-data'
 
 const meta = preview.meta({
   component: SeriesRating,
-  tags: ['ai-generated'],
 })
 
 export const Rated = meta.story({

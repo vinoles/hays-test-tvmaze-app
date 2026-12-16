@@ -4,7 +4,6 @@ import { seriesSummary, seriesWithoutImage } from './series-story-data'
 
 const meta = preview.meta({
   component: SeriesGrid,
-  tags: ['ai-generated'],
 })
 
 export const MultipleResults = meta.story({

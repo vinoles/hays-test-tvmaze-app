@@ -4,7 +4,6 @@ import { fn } from 'storybook/test'
 
 const meta = preview.meta({
   component: SeriesSearch,
-  tags: ['ai-generated'],
   args: { onChange: fn() },
 })
 

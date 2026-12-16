@@ -5,7 +5,6 @@ import './series.stories.css'
 
 const meta = preview.meta({
   component: SeriesCard,
-  tags: ['ai-generated'],
 })
 
 export const Complete = meta.story({
