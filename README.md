@@ -2,11 +2,6 @@
 
 Frontend React + TypeScript para buscar series y consultar su detalle.
 
-## Estado actual
-
-La aplicación utiliza un servicio mock local. Todavía no realiza peticiones a
-Laravel ni a TVMaze; la integración HTTP se implementará en una fase posterior.
-
 ## Desarrollo
 
 ```bash
@@ -34,14 +29,19 @@ el formato antes de cada commit.
 - `/series/:id`: detalle de una serie.
 - Cualquier otra ruta: página de no encontrado.
 
+La búsqueda se ejecuta automáticamente al escribir, con debounce. Los
+resultados permiten elegir `5`, `10`, `20`, `50` o `100` series por página y
+avanzar o retroceder desde los controles superior e inferior del listado.
+
 ## Estructura
 
 ```text
 src/
 ├── app/                 # composición, providers y routing
 ├── components/          # primitives, feedback y layouts compartidos
-├── modules/series/      # componentes, hooks, servicio mock y tipos
-├── pages/               # pantallas asociadas a rutas
+├── modules/series/      # componentes, hooks, servicios y tipos
+├── pages/               # NotFound y páginas del módulo series
+│   └── series/           # index.tsx y detail.tsx
 ├── hooks/               # hooks transversales
 ├── lib/                 # infraestructura compartida
 ├── utils/               # utilidades transversales
@@ -50,4 +50,8 @@ src/
 ```
 
 El módulo `series` expone sus hooks y tipos desde `modules/series/index.ts`.
-Las páginas no conocen los fixtures ni acceden directamente al servicio mock.
+Los imports internos usan el alias `@/` para apuntar a `src/`, por ejemplo:
+
+```tsx
+import { Badge } from '@/components/ui/Badge'
+```
