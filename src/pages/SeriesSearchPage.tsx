@@ -65,8 +65,19 @@ export function SeriesSearchPage() {
             totalItems={data?.length ?? 0}
             onPageChange={setPage}
             onPageSizeChange={handlePageSizeChange}
+            selectId="series-page-size-top"
           />
           <SeriesGrid series={visibleSeries} />
+          <div className="series-pagination--bottom">
+            <SeriesPagination
+              page={currentPage}
+              pageSize={pageSize}
+              totalItems={data?.length ?? 0}
+              onPageChange={setPage}
+              onPageSizeChange={handlePageSizeChange}
+              selectId="series-page-size-bottom"
+            />
+          </div>
         </>
       ) : null}
     </>

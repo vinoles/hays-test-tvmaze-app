@@ -225,7 +225,7 @@ input {
 .series-pagination {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 16px;
   margin-bottom: 20px;
   color: #4b5563;
@@ -247,6 +247,10 @@ input {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.series-pagination--bottom {
+  margin-top: 20px;
 }
 
 .series-card {

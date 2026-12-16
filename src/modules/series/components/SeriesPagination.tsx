@@ -8,6 +8,7 @@ type SeriesPaginationProps = {
   totalItems: number
   onPageChange: (page: number) => void
   onPageSizeChange: (pageSize: number) => void
+  selectId?: string
 }
 
 export function SeriesPagination({
@@ -16,14 +17,15 @@ export function SeriesPagination({
   totalItems,
   onPageChange,
   onPageSizeChange,
+  selectId = 'series-page-size',
 }: SeriesPaginationProps) {
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize))
 
   return (
     <div className="series-pagination" aria-label="Paginación de resultados">
-      <label htmlFor="series-page-size">Series por página</label>
+      <label htmlFor={selectId}>Series por página</label>
       <select
-        id="series-page-size"
+        id={selectId}
         value={pageSize}
         onChange={(event) => onPageSizeChange(Number(event.target.value))}
       >
