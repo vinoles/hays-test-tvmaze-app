@@ -1,0 +1,56 @@
+.story-card {
+  display: grid;
+  max-width: 380px;
+  gap: 16px;
+  padding: 24px;
+}
+
+.story-card h2,
+.story-card p {
+  margin: 0;
+}
+
+.story-card h2 {
+  color: #111827;
+  font-size: 1.4rem;
+}
+
+.story-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.story-card__eyebrow {
+  margin-bottom: 4px !important;
+  color: #008f8f;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.story-card__score {
+  color: #b45309;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.story-card__genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.story-card__description {
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.story-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+}
