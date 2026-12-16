@@ -1,36 +1,34 @@
 import { Link } from 'react-router'
-import { Badge } from '@/components/ui/Badge'
+import { SeriesGenres } from '@/modules/series/components/SeriesGenres'
+import { SeriesImage } from '@/modules/series/components/SeriesImage'
+import { SeriesRating } from '@/modules/series/components/SeriesRating'
 import type { SeriesDetail as SeriesDetailData } from '@/modules/series/types/series.types'
-import { getSeriesImage, stripHtml } from '@/modules/series/utils/series.utils'
+import { stripHtml } from '@/modules/series/utils/series.utils'
 import { formatDate } from '@/utils/formatDate'
 
 export function SeriesDetail({ series }: { series: SeriesDetailData }) {
-  const image = getSeriesImage(series.image)
-
   return (
     <article className="series-detail">
       <Link className="back-link" to="/series">
         ← Volver a series
       </Link>
       <div className="series-detail__hero">
-        <div className="series-detail__image">
-          {image ? (
-            <img src={image} alt={`Póster de ${series.name}`} />
-          ) : (
-            <span>Sin imagen</span>
-          )}
-        </div>
+        <SeriesImage
+          image={series.image}
+          seriesName={series.name}
+          className="series-detail__image"
+        />
         <div>
           <p className="eyebrow">{series.type}</p>
           <h1>{series.name}</h1>
-          <div className="series-detail__genres">
-            {series.genres.map((genre) => (
-              <Badge key={genre}>{genre}</Badge>
-            ))}
-          </div>
-          <p className="series-detail__rating">
-            ★ {series.rating ?? 'Sin puntuación'}
-          </p>
+          <SeriesGenres
+            genres={series.genres}
+            className="series-detail__genres"
+          />
+          <SeriesRating
+            rating={series.rating}
+            className="series-detail__rating"
+          />
           <p className="series-detail__summary">{stripHtml(series.summary)}</p>
         </div>
       </div>
