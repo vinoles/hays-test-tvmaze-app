@@ -15,7 +15,7 @@ export function MainLayout() {
         <Outlet />
       </main>
       <footer className="site-footer">
-        Explora tus próximas series favoritas
+        <Link to="/series">Explora tus próximas series favoritas</Link>
       </footer>
     </div>
   )
