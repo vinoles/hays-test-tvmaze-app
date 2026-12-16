@@ -5,12 +5,14 @@ import { useSeriesSearch } from '@/modules/series'
 import { SeriesGrid } from '@/modules/series/components/SeriesGrid'
 import { SeriesPagination } from '@/modules/series/components/SeriesPagination'
 import { SeriesSearch } from '@/modules/series/components/SeriesSearch'
+import { useSearchParams } from 'react-router'
 import { useState } from 'react'
 
 export function SeriesIndexPage() {
-  const [query, setQuery] = useState('')
+  const [searchParams, setSearchParams] = useSearchParams()
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
+  const query = searchParams.get('search') ?? ''
   const { data, isLoading, error, retry } = useSeriesSearch(query)
   const totalPages = Math.max(1, Math.ceil((data?.length ?? 0) / pageSize))
   const currentPage = Math.min(page, totalPages)
@@ -20,7 +22,17 @@ export function SeriesIndexPage() {
   )
 
   function handleQueryChange(value: string) {
-    setQuery(value)
+    setSearchParams((currentParams) => {
+      const nextParams = new URLSearchParams(currentParams)
+
+      if (value.trim()) {
+        nextParams.set('search', value)
+      } else {
+        nextParams.delete('search')
+      }
+
+      return nextParams
+    })
     setPage(1)
   }
 

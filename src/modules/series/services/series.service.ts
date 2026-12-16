@@ -1,8 +1,11 @@
 import rawSearchFixture from './fixtures/tvmaze-search-girls.json'
 import {
+  apiSearchResponseSchema,
   tvMazeSearchResponseSchema,
+  type ApiSeries,
   type TvMazeSearchResult,
 } from './series.schemas'
+import { env } from '@/config/env'
 import type {
   SeriesDetail,
   SeriesSummary,
@@ -40,18 +43,54 @@ function mapShow(show: TvMazeSearchResult['show']): SeriesDetail {
   }
 }
 
-export async function searchSeries(query: string): Promise<SeriesSummary[]> {
-  await wait(requestDelay)
+function mapApiSeries(series: ApiSeries): SeriesSummary {
+  return {
+    id: series.id,
+    name: series.name,
+    genres: series.genres,
+    rating: series.rating ?? undefined,
+    summary: series.summary ?? undefined,
+    image: series.image
+      ? {
+          medium: series.image.medium ?? undefined,
+          original: series.image.original ?? undefined,
+        }
+      : undefined,
+  }
+}
 
-  if (query.toLowerCase() === 'error') {
+async function fetchSearchResponse(query: string): Promise<unknown> {
+  const response = await fetch(
+    `${env.apiUrl}/series?search=${encodeURIComponent(query)}`,
+  )
+  const payload: unknown = await response.json().catch(() => null)
+
+  if (!response.ok) {
+    if (
+      typeof payload === 'object' &&
+      payload !== null &&
+      'message' in payload &&
+      typeof payload.message === 'string'
+    ) {
+      throw new Error(payload.message)
+    }
+
     throw new Error('No se pudo completar la búsqueda.')
   }
 
-  const normalizedQuery = query.trim().toLowerCase()
+  return payload
+}
 
-  return searchFixture
-    .filter(({ show }) => show.name.toLowerCase().includes(normalizedQuery))
-    .map(({ show }) => mapShow(show))
+export async function searchSeries(query: string): Promise<SeriesSummary[]> {
+  const normalizedQuery = query.trim()
+  const payload = await fetchSearchResponse(normalizedQuery)
+  const parsed = apiSearchResponseSchema.safeParse(payload)
+
+  if (!parsed.success) {
+    throw new Error('El servidor devolvió una respuesta inválida.')
+  }
+
+  return parsed.data.data.map(mapApiSeries)
 }
 
 export async function getSeriesDetail(id: string): Promise<SeriesDetail> {
