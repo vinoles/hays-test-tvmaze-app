@@ -1,8 +1,12 @@
 import rawSearchFixture from './fixtures/tvmaze-search-girls.json'
 import {
+  apiSearchResponseSchema,
   tvMazeSearchResponseSchema,
+  type ApiSeries,
   type TvMazeSearchResult,
 } from './series.schemas'
+import { env } from '@/config/env'
+import { getJson } from '@/lib/http'
 import type {
   SeriesDetail,
   SeriesSummary,
@@ -40,18 +44,34 @@ function mapShow(show: TvMazeSearchResult['show']): SeriesDetail {
   }
 }
 
-export async function searchSeries(query: string): Promise<SeriesSummary[]> {
-  await wait(requestDelay)
+function mapApiSeries(series: ApiSeries): SeriesSummary {
+  return {
+    id: series.id,
+    name: series.name,
+    genres: series.genres,
+    rating: series.rating ?? undefined,
+    summary: series.summary ?? undefined,
+    image: series.image
+      ? {
+          medium: series.image.medium ?? undefined,
+          original: series.image.original ?? undefined,
+        }
+      : undefined,
+  }
+}
 
-  if (query.toLowerCase() === 'error') {
-    throw new Error('No se pudo completar la búsqueda.')
+export async function searchSeries(query: string): Promise<SeriesSummary[]> {
+  const normalizedQuery = query.trim()
+  const payload = await getJson<unknown>(
+    `${env.apiUrl}/series?search=${encodeURIComponent(normalizedQuery)}`,
+  )
+  const parsed = apiSearchResponseSchema.safeParse(payload)
+
+  if (!parsed.success) {
+    throw new Error('El servidor devolvió una respuesta inválida.')
   }
 
-  const normalizedQuery = query.trim().toLowerCase()
-
-  return searchFixture
-    .filter(({ show }) => show.name.toLowerCase().includes(normalizedQuery))
-    .map(({ show }) => mapShow(show))
+  return parsed.data.data.map(mapApiSeries)
 }
 
 export async function getSeriesDetail(id: string): Promise<SeriesDetail> {
