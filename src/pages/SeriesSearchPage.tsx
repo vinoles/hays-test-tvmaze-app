@@ -33,9 +33,9 @@ export function SeriesSearchPage() {
     <>
       <section className="page-heading">
         <p className="eyebrow">Catálogo de series</p>
-        <h1>Encuentra tu próxima serie favorita</h1>
         <p>
-          Busca por nombre y descubre información sobre tus series favoritas.
+          Encuentra tu próxima serie favorita, busca por nombre y descubre
+          información sobre tus series favoritas.
         </p>
       </section>
       <SeriesSearch value={query} onChange={handleQueryChange} />

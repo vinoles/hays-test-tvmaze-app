@@ -185,17 +185,8 @@ input {
   margin-bottom: 32px;
 }
 
-.page-heading h1 {
-  margin: 8px 0 12px;
-  color: #6b7280;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: normal;
-}
-
-.page-heading h1,
 .page-heading p:last-child {
+  margin: 8px 0 12px;
   color: #6b7280;
   font-size: 1rem;
   line-height: 1.6;
