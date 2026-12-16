@@ -16,7 +16,7 @@ export function SeriesSearch({ value, onChange }: SeriesSearchProps) {
           type="search"
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          placeholder="Por ejemplo, Breaking Bad"
+          placeholder="Por ejemplo, Girls"
         />
       </div>
     </div>
