@@ -1,47 +1,13 @@
-import rawSearchFixture from './fixtures/tvmaze-search-girls.json'
 import {
+  apiDetailResponseSchema,
   apiSearchResponseSchema,
-  tvMazeSearchResponseSchema,
   type ApiSeries,
-  type TvMazeSearchResult,
 } from './series.schemas'
 import { env } from '@/config/env'
 import type {
   SeriesDetail,
   SeriesSummary,
 } from '@/modules/series/types/series.types'
-
-const searchFixture = tvMazeSearchResponseSchema.parse(rawSearchFixture)
-const requestDelay = 450
-
-function wait(delay: number) {
-  return new Promise<void>((resolve) => {
-    window.setTimeout(resolve, delay)
-  })
-}
-
-function mapShow(show: TvMazeSearchResult['show']): SeriesDetail {
-  return {
-    id: show.id,
-    name: show.name,
-    type: show.type,
-    language: show.language ?? undefined,
-    status: show.status ?? undefined,
-    genres: show.genres,
-    rating: show.rating.average ?? undefined,
-    runtime: show.runtime ?? undefined,
-    averageRuntime: show.averageRuntime ?? undefined,
-    premiered: show.premiered ?? undefined,
-    ended: show.ended ?? undefined,
-    officialSite: show.officialSite ?? undefined,
-    network: show.network?.name ?? show.webChannel?.name,
-    schedule: show.schedule.time
-      ? `${show.schedule.time} (${show.schedule.days.join(', ')})`
-      : undefined,
-    image: show.image ?? undefined,
-    summary: show.summary ?? undefined,
-  }
-}
 
 function mapApiSeries(series: ApiSeries): SeriesSummary {
   return {
@@ -59,10 +25,35 @@ function mapApiSeries(series: ApiSeries): SeriesSummary {
   }
 }
 
-async function fetchSearchResponse(query: string): Promise<unknown> {
-  const response = await fetch(
-    `${env.apiUrl}/series?search=${encodeURIComponent(query)}`,
-  )
+function getRecordName(record: Record<string, unknown> | null) {
+  return typeof record?.name === 'string' ? record.name : undefined
+}
+
+function mapApiSeriesDetail(series: ApiSeries): SeriesDetail {
+  return {
+    ...mapApiSeries(series),
+    type: series.type ?? 'Serie',
+    language: series.language ?? undefined,
+    status: series.status ?? undefined,
+    runtime: series.runtime ?? undefined,
+    averageRuntime: series.average_runtime ?? undefined,
+    premiered: series.premiered ?? undefined,
+    ended: series.ended ?? undefined,
+    officialSite: series.official_site ?? undefined,
+    network: getRecordName(series.network),
+    webChannel: getRecordName(series.web_channel),
+    schedule: series.schedule?.time
+      ? `${series.schedule.time}${
+          series.schedule.days?.length
+            ? ` (${series.schedule.days.join(', ')})`
+            : ''
+        }`
+      : undefined,
+  }
+}
+
+async function fetchApiResponse(path: string, fallbackMessage: string) {
+  const response = await fetch(`${env.apiUrl}${path}`)
   const payload: unknown = await response.json().catch(() => null)
 
   if (!response.ok) {
@@ -75,7 +66,7 @@ async function fetchSearchResponse(query: string): Promise<unknown> {
       throw new Error(payload.message)
     }
 
-    throw new Error('No se pudo completar la búsqueda.')
+    throw new Error(fallbackMessage)
   }
 
   return payload
@@ -83,7 +74,10 @@ async function fetchSearchResponse(query: string): Promise<unknown> {
 
 export async function searchSeries(query: string): Promise<SeriesSummary[]> {
   const normalizedQuery = query.trim()
-  const payload = await fetchSearchResponse(normalizedQuery)
+  const payload = await fetchApiResponse(
+    `/series?search=${encodeURIComponent(normalizedQuery)}`,
+    'No se pudo completar la búsqueda.',
+  )
   const parsed = apiSearchResponseSchema.safeParse(payload)
 
   if (!parsed.success) {
@@ -94,13 +88,15 @@ export async function searchSeries(query: string): Promise<SeriesSummary[]> {
 }
 
 export async function getSeriesDetail(id: string): Promise<SeriesDetail> {
-  await wait(requestDelay)
+  const payload = await fetchApiResponse(
+    `/series/${encodeURIComponent(id)}`,
+    'No se pudo cargar la serie.',
+  )
+  const parsed = apiDetailResponseSchema.safeParse(payload)
 
-  const result = searchFixture.find(({ show }) => show.id === Number(id))
-
-  if (!result) {
-    throw new Error('No encontramos la serie solicitada.')
+  if (!parsed.success) {
+    throw new Error('El servidor devolvió una respuesta inválida.')
   }
 
-  return mapShow(result.show)
+  return mapApiSeriesDetail(parsed.data.data)
 }
