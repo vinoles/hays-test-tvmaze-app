@@ -188,7 +188,7 @@ input {
 .page-heading h1 {
   margin: 8px 0 12px;
   color: #111827;
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
   line-height: 1.05;
   letter-spacing: -0.05em;
 }
@@ -199,11 +199,10 @@ input {
 
 .eyebrow {
   margin: 0;
-  color: #6d28d9;
-  font-size: 0.8rem;
+  color: #111827;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: -0.05em;
 }
 
 .series-search {
