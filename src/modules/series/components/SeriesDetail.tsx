@@ -6,6 +6,20 @@ import type { SeriesDetail as SeriesDetailData } from '@/modules/series/types/se
 import { stripHtml } from '@/modules/series/utils/series.utils'
 import { formatDate } from '@/utils/formatDate'
 
+type SeriesFactProps = {
+  label: string
+  value: string
+}
+
+function SeriesFact({ label, value }: SeriesFactProps) {
+  return (
+    <div>
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+    </div>
+  )
+}
+
 export function SeriesDetail({ series }: { series: SeriesDetailData }) {
   return (
     <article className="series-detail">
@@ -33,34 +47,19 @@ export function SeriesDetail({ series }: { series: SeriesDetailData }) {
         </div>
       </div>
       <dl className="series-detail__facts">
-        <div>
-          <dt>Estado</dt>
-          <dd>{series.status ?? '—'}</dd>
-        </div>
-        <div>
-          <dt>Idioma</dt>
-          <dd>{series.language ?? '—'}</dd>
-        </div>
-        <div>
-          <dt>Estreno</dt>
-          <dd>{formatDate(series.premiered)}</dd>
-        </div>
-        <div>
-          <dt>Final</dt>
-          <dd>{formatDate(series.ended)}</dd>
-        </div>
-        <div>
-          <dt>Duración</dt>
-          <dd>{series.runtime ? `${series.runtime} min` : '—'}</dd>
-        </div>
-        <div>
-          <dt>Emisión</dt>
-          <dd>{series.schedule ?? '—'}</dd>
-        </div>
-        <div>
-          <dt>Cadena</dt>
-          <dd>{series.network ?? series.webChannel ?? '—'}</dd>
-        </div>
+        <SeriesFact label="Estado" value={series.status ?? '—'} />
+        <SeriesFact label="Idioma" value={series.language ?? '—'} />
+        <SeriesFact label="Estreno" value={formatDate(series.premiered)} />
+        <SeriesFact label="Final" value={formatDate(series.ended)} />
+        <SeriesFact
+          label="Duración"
+          value={series.runtime ? `${series.runtime} min` : '—'}
+        />
+        <SeriesFact label="Emisión" value={series.schedule ?? '—'} />
+        <SeriesFact
+          label="Cadena"
+          value={series.network ?? series.webChannel ?? '—'}
+        />
       </dl>
       {series.officialSite ? (
         <a
