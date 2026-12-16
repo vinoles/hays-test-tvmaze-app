@@ -180,9 +180,49 @@ input {
   background: #fef2f2;
 }
 
+.not-found {
+  display: grid;
+  min-height: 50vh;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.not-found h1,
+.not-found p {
+  margin: 0;
+}
+
+.not-found h1 {
+  color: #111827;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: -0.04em;
+}
+
+.not-found p {
+  max-width: 420px;
+  color: #6b7280;
+}
+
+.not-found__link {
+  margin-top: 8px;
+  color: #008f8f;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.not-found__link:hover {
+  color: #006f6f;
+}
+
 .page-heading {
   max-width: 720px;
-  margin-bottom: 32px;
+  margin: 0 auto 24px;
+  text-align: center;
 }
 
 .page-heading p:last-child {
@@ -190,6 +230,22 @@ input {
   color: #6b7280;
   font-size: 1rem;
   line-height: 1.6;
+}
+
+.search-welcome {
+  min-height: 220px;
+  border-radius: 16px;
+  background: rgb(240 253 253 / 18%);
+}
+
+.search-welcome h2 {
+  color: #007f7f;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.search-welcome p {
+  max-width: 440px;
+  color: #6b7280;
 }
 
 .eyebrow {

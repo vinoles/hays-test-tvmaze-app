@@ -33,18 +33,15 @@ export function SeriesIndexPage() {
     <>
       <section className="page-heading">
         <p className="eyebrow">Catálogo de series</p>
-        <p>
-          Encuentra tu próxima serie favorita, busca por nombre y descubre
-          información sobre tus series favoritas.
-        </p>
       </section>
       <SeriesSearch value={query} onChange={handleQueryChange} />
       {isLoading ? <LoadingState label="Buscando series" /> : null}
       {error ? <ErrorState message={error} onRetry={retry} /> : null}
       {!isLoading && !error && !query.trim() ? (
         <EmptyState
-          title="Empieza una búsqueda"
-          message="Escribe el nombre de una serie para ver resultados."
+          className="search-welcome"
+          title="Encuentra tu próxima serie favorita"
+          message="Busca por nombre y descubre información sobre tus series favoritas."
         />
       ) : null}
       {!isLoading && !error && query.trim() && data?.length === 0 ? (
