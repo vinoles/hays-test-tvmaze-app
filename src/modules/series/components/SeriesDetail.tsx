@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
-import { Badge } from '../../../components/ui/Badge'
-import { getSeriesImage, stripHtml } from '../utils/series.utils'
-import { formatDate } from '../../../utils/formatDate'
-import type { SeriesDetail as SeriesDetailData } from '../types/series.types'
+import { Badge } from '@/components/ui/Badge'
+import type { SeriesDetail as SeriesDetailData } from '@/modules/series/types/series.types'
+import { getSeriesImage, stripHtml } from '@/modules/series/utils/series.utils'
+import { formatDate } from '@/utils/formatDate'
 
 export function SeriesDetail({ series }: { series: SeriesDetailData }) {
   const image = getSeriesImage(series.image)

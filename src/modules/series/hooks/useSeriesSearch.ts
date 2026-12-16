@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
-import { useDebounce } from '../../../hooks/useDebounce'
-import { searchSeries } from '../services/series.service'
-import type { SeriesRequestState, SeriesSummary } from '../types/series.types'
+import { useDebounce } from '@/hooks/useDebounce'
+import { searchSeries } from '@/modules/series/services/series.service'
+import type {
+  SeriesRequestState,
+  SeriesSummary,
+} from '@/modules/series/types/series.types'
 
 export function useSeriesSearch(query: string): SeriesRequestState<
   SeriesSummary[]

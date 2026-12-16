@@ -1,10 +1,10 @@
-import { EmptyState } from '../components/feedback/EmptyState'
-import { ErrorState } from '../components/feedback/ErrorState'
-import { LoadingState } from '../components/feedback/LoadingState'
-import { SeriesGrid } from '../modules/series/components/SeriesGrid'
-import { SeriesPagination } from '../modules/series/components/SeriesPagination'
-import { SeriesSearch } from '../modules/series/components/SeriesSearch'
-import { useSeriesSearch } from '../modules/series'
+import { EmptyState } from '@/components/feedback/EmptyState'
+import { ErrorState } from '@/components/feedback/ErrorState'
+import { LoadingState } from '@/components/feedback/LoadingState'
+import { useSeriesSearch } from '@/modules/series'
+import { SeriesGrid } from '@/modules/series/components/SeriesGrid'
+import { SeriesPagination } from '@/modules/series/components/SeriesPagination'
+import { SeriesSearch } from '@/modules/series/components/SeriesSearch'
 import { useState } from 'react'
 
 export function SeriesSearchPage() {

@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
-import { getSeriesDetail } from '../services/series.service'
-import type { SeriesDetail, SeriesRequestState } from '../types/series.types'
+import { getSeriesDetail } from '@/modules/series/services/series.service'
+import type {
+  SeriesDetail,
+  SeriesRequestState,
+} from '@/modules/series/types/series.types'
 
 export function useSeriesDetail(id: string | undefined) {
   const [state, setState] = useState<SeriesRequestState<SeriesDetail>>({

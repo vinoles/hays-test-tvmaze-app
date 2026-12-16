@@ -1,5 +1,5 @@
 import { SeriesCard } from './SeriesCard'
-import type { SeriesSummary } from '../types/series.types'
+import type { SeriesSummary } from '@/modules/series/types/series.types'
 
 export function SeriesGrid({ series }: { series: SeriesSummary[] }) {
   return (

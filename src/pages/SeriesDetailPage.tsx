@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
-import { ErrorState } from '../components/feedback/ErrorState'
-import { LoadingState } from '../components/feedback/LoadingState'
-import { SeriesDetail } from '../modules/series/components/SeriesDetail'
-import { useSeriesDetail } from '../modules/series'
+import { ErrorState } from '@/components/feedback/ErrorState'
+import { LoadingState } from '@/components/feedback/LoadingState'
+import { useSeriesDetail } from '@/modules/series'
+import { SeriesDetail } from '@/modules/series/components/SeriesDetail'
 import { useParams } from 'react-router'
 
 export function SeriesDetailPage() {

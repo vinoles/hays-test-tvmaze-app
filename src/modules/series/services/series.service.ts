@@ -1,5 +1,8 @@
 import rawSearchFixture from './fixtures/tvmaze-search-girls.json'
-import type { SeriesDetail, SeriesSummary } from '../types/series.types'
+import type {
+  SeriesDetail,
+  SeriesSummary,
+} from '@/modules/series/types/series.types'
 
 type TvMazeShow = {
   id: number

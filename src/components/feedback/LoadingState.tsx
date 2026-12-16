@@ -1,4 +1,4 @@
-import { Spinner } from '../ui/Spinner'
+import { Spinner } from '@/components/ui/Spinner'
 
 export function LoadingState({
   label = 'Cargando contenido',
