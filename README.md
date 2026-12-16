@@ -18,6 +18,8 @@ npm run lint          # ESLint con reglas type-aware
 npm run format        # Formatear el proyecto
 npm run format:check  # Comprobar formato
 npm run build         # Compilar y generar producción
+npm run storybook     # Abrir el catálogo de componentes
+npm run build-storybook # Generar Storybook estático
 ```
 
 La instalación configura `githooks/pre-commit` para ejecutar lint y comprobar
@@ -55,3 +57,11 @@ Los imports internos usan el alias `@/` para apuntar a `src/`, por ejemplo:
 ```tsx
 import { Badge } from '@/components/ui/Badge'
 ```
+
+## Storybook
+
+Las stories están colocadas junto a los componentes y cubren los primitives
+globales de `components/ui`, los estados de `components/feedback` y los
+componentes del módulo `series`. Storybook permite revisar visualmente estados
+completos, vacíos, errores, fallbacks y paginación sin depender de una pantalla
+concreta.
