@@ -39,12 +39,51 @@ export const apiSeriesSchema = z.object({
     .nullable(),
 })
 
-export const apiSearchResponseSchema = z.object({
-  data: z.array(apiSeriesSchema),
-})
+export const apiSearchResponseSchema = z
+  .object({
+    data: z.array(apiSeriesSchema),
+  })
+  .transform(({ data }) => data)
 
-export const apiDetailResponseSchema = z.object({
-  data: apiSeriesSchema,
-})
+export const apiSeriesDetailSchema = apiSeriesSchema.transform((series) => ({
+  id: series.id,
+  name: series.name,
+  type: series.type ?? 'Serie',
+  language: series.language ?? undefined,
+  status: series.status ?? undefined,
+  genres: series.genres,
+  rating: series.rating ?? undefined,
+  runtime: series.runtime ?? undefined,
+  averageRuntime: series.average_runtime ?? undefined,
+  premiered: series.premiered ?? undefined,
+  ended: series.ended ?? undefined,
+  officialSite: series.official_site ?? undefined,
+  network:
+    typeof series.network?.name === 'string' ? series.network.name : undefined,
+  webChannel:
+    typeof series.web_channel?.name === 'string'
+      ? series.web_channel.name
+      : undefined,
+  schedule: series.schedule?.time
+    ? `${series.schedule.time}${
+        series.schedule.days?.length
+          ? ` (${series.schedule.days.join(', ')})`
+          : ''
+      }`
+    : undefined,
+  image: series.image
+    ? {
+        medium: series.image.medium ?? undefined,
+        original: series.image.original ?? undefined,
+      }
+    : undefined,
+  summary: series.summary ?? undefined,
+}))
+
+export const apiDetailResponseSchema = z
+  .object({
+    data: apiSeriesDetailSchema,
+  })
+  .transform(({ data }) => data)
 
 export type ApiSeries = z.infer<typeof apiSeriesSchema>
