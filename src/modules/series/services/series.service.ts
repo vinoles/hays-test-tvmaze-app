@@ -6,7 +6,6 @@ import {
   type TvMazeSearchResult,
 } from './series.schemas'
 import { env } from '@/config/env'
-import { getJson } from '@/lib/http'
 import type {
   SeriesDetail,
   SeriesSummary,
@@ -60,11 +59,31 @@ function mapApiSeries(series: ApiSeries): SeriesSummary {
   }
 }
 
+async function fetchSearchResponse(query: string): Promise<unknown> {
+  const response = await fetch(
+    `${env.apiUrl}/series?search=${encodeURIComponent(query)}`,
+  )
+  const payload: unknown = await response.json().catch(() => null)
+
+  if (!response.ok) {
+    if (
+      typeof payload === 'object' &&
+      payload !== null &&
+      'message' in payload &&
+      typeof payload.message === 'string'
+    ) {
+      throw new Error(payload.message)
+    }
+
+    throw new Error('No se pudo completar la búsqueda.')
+  }
+
+  return payload
+}
+
 export async function searchSeries(query: string): Promise<SeriesSummary[]> {
   const normalizedQuery = query.trim()
-  const payload = await getJson<unknown>(
-    `${env.apiUrl}/series?search=${encodeURIComponent(normalizedQuery)}`,
-  )
+  const payload = await fetchSearchResponse(normalizedQuery)
   const parsed = apiSearchResponseSchema.safeParse(payload)
 
   if (!parsed.success) {
