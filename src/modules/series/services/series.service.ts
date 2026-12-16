@@ -1,47 +1,14 @@
 import rawSearchFixture from './fixtures/tvmaze-search-girls.json'
+import {
+  tvMazeSearchResponseSchema,
+  type TvMazeSearchResult,
+} from './series.schemas'
 import type {
   SeriesDetail,
   SeriesSummary,
 } from '@/modules/series/types/series.types'
 
-type TvMazeShow = {
-  id: number
-  name: string
-  type: string
-  language: string | null
-  genres: string[]
-  status: string | null
-  runtime: number | null
-  averageRuntime: number | null
-  premiered: string | null
-  ended: string | null
-  officialSite: string | null
-  schedule: {
-    time: string
-    days: string[]
-  }
-  rating: {
-    average: number | null
-  }
-  network: {
-    name: string
-  } | null
-  webChannel: {
-    name: string
-  } | null
-  image: {
-    medium: string
-    original: string
-  } | null
-  summary: string | null
-}
-
-type TvMazeSearchResult = {
-  score: number
-  show: TvMazeShow
-}
-
-const searchFixture = rawSearchFixture as TvMazeSearchResult[]
+const searchFixture = tvMazeSearchResponseSchema.parse(rawSearchFixture)
 const requestDelay = 450
 
 function wait(delay: number) {
@@ -50,7 +17,7 @@ function wait(delay: number) {
   })
 }
 
-function mapShow(show: TvMazeShow): SeriesDetail {
+function mapShow(show: TvMazeSearchResult['show']): SeriesDetail {
   return {
     id: show.id,
     name: show.name,
