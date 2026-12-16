@@ -29,5 +29,40 @@ export const tvMazeSearchResultSchema = z.object({
 
 export const tvMazeSearchResponseSchema = z.array(tvMazeSearchResultSchema)
 
+export const apiSeriesSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  type: z.string().nullable(),
+  language: nullableString,
+  genres: z.array(z.string()),
+  status: nullableString,
+  runtime: z.number().nullable(),
+  average_runtime: z.number().nullable(),
+  premiered: nullableString,
+  ended: nullableString,
+  official_site: nullableString,
+  image: z
+    .object({
+      medium: z.string().nullable().optional(),
+      original: z.string().nullable().optional(),
+    })
+    .nullable(),
+  summary: nullableString,
+  rating: z.number().nullable(),
+  network: z.record(z.string(), z.unknown()).nullable(),
+  web_channel: z.record(z.string(), z.unknown()).nullable(),
+  schedule: z
+    .object({
+      time: z.string().nullable().optional(),
+      days: z.array(z.string()).optional(),
+    })
+    .nullable(),
+})
+
+export const apiSearchResponseSchema = z.object({
+  data: z.array(apiSeriesSchema),
+})
+
 export type TvMazeShow = z.infer<typeof tvMazeShowSchema>
 export type TvMazeSearchResult = z.infer<typeof tvMazeSearchResultSchema>
+export type ApiSeries = z.infer<typeof apiSeriesSchema>
