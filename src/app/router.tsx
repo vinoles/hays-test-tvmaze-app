@@ -1,17 +1,17 @@
 import { Route, Routes } from 'react-router'
 import { MainLayout } from '@/components/layouts/MainLayout'
-import { NotFoundPage } from '@/pages/NotFoundPage'
-import { SeriesDetailPage } from '@/pages/SeriesDetailPage'
-import { SeriesSearchPage } from '@/pages/SeriesSearchPage'
+import { NotFound } from '@/pages/NotFound'
+import { SeriesDetailPage } from '@/pages/series/detail'
+import { SeriesIndexPage } from '@/pages/series'
 
 export function AppRouter() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        <Route path="/" element={<SeriesSearchPage />} />
-        <Route path="/series" element={<SeriesSearchPage />} />
+        <Route path="/" element={<SeriesIndexPage />} />
+        <Route path="/series" element={<SeriesIndexPage />} />
         <Route path="/series/:id" element={<SeriesDetailPage />} />
-        <Route path="*" element={<NotFoundPage />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   )

@@ -7,7 +7,7 @@ import { SeriesPagination } from '@/modules/series/components/SeriesPagination'
 import { SeriesSearch } from '@/modules/series/components/SeriesSearch'
 import { useState } from 'react'
 
-export function SeriesSearchPage() {
+export function SeriesIndexPage() {
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
