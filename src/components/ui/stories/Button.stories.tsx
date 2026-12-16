@@ -1,6 +1,6 @@
 import preview from '../../../../.storybook/preview'
 import { expect, fn } from 'storybook/test'
-import { Button } from '../Button'
+import { Button } from '@/components/ui/Button'
 
 const onClick = fn()
 

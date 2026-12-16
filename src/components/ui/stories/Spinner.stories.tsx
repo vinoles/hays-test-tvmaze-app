@@ -1,5 +1,5 @@
 import preview from '../../../../.storybook/preview'
-import { Spinner } from '../Spinner'
+import { Spinner } from '@/components/ui/Spinner'
 
 const meta = preview.meta({
   component: Spinner,

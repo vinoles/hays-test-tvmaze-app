@@ -1,5 +1,5 @@
 import preview from '../../../../../.storybook/preview'
-import { SeriesRating } from '../SeriesRating'
+import { SeriesRating } from '@/modules/series/components/SeriesRating'
 import { seriesSummary } from './series-story-data'
 
 const meta = preview.meta({

@@ -1,5 +1,5 @@
 import preview from '../../../../.storybook/preview'
-import { EmptyState } from '../EmptyState'
+import { EmptyState } from '@/components/feedback/EmptyState'
 
 const meta = preview.meta({
   component: EmptyState,

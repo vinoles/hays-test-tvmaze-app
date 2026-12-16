@@ -1,7 +1,7 @@
 import preview from '../../../../.storybook/preview'
-import { Badge } from '../Badge'
-import { Button } from '../Button'
-import { Card } from '../Card'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { Card } from '@/components/ui/Card'
 import { fn } from 'storybook/test'
 import './card.stories.css'
 

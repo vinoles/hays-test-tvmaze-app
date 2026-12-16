@@ -1,5 +1,5 @@
 import preview from '../../../../../.storybook/preview'
-import { SeriesSearch } from '../SeriesSearch'
+import { SeriesSearch } from '@/modules/series/components/SeriesSearch'
 import { fn } from 'storybook/test'
 
 const meta = preview.meta({

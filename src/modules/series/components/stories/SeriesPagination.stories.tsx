@@ -1,5 +1,5 @@
 import preview from '../../../../../.storybook/preview'
-import { SeriesPagination } from '../SeriesPagination'
+import { SeriesPagination } from '@/modules/series/components/SeriesPagination'
 import { fn } from 'storybook/test'
 
 const meta = preview.meta({

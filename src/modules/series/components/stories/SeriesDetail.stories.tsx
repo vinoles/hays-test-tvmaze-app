@@ -1,5 +1,5 @@
 import preview from '../../../../../.storybook/preview'
-import { SeriesDetail } from '../SeriesDetail'
+import { SeriesDetail } from '@/modules/series/components/SeriesDetail'
 import { seriesDetail, seriesWithoutImage } from './series-story-data'
 
 const meta = preview.meta({

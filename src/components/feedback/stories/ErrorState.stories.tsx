@@ -1,6 +1,6 @@
 import preview from '../../../../.storybook/preview'
 import { fn } from 'storybook/test'
-import { ErrorState } from '../ErrorState'
+import { ErrorState } from '@/components/feedback/ErrorState'
 
 const meta = preview.meta({
   component: ErrorState,

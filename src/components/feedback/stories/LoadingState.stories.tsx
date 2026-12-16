@@ -1,5 +1,5 @@
 import preview from '../../../../.storybook/preview'
-import { LoadingState } from '../LoadingState'
+import { LoadingState } from '@/components/feedback/LoadingState'
 
 const meta = preview.meta({
   component: LoadingState,

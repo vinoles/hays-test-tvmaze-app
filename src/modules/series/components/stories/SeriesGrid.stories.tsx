@@ -1,5 +1,5 @@
 import preview from '../../../../../.storybook/preview'
-import { SeriesGrid } from '../SeriesGrid'
+import { SeriesGrid } from '@/modules/series/components/SeriesGrid'
 import { seriesSummary, seriesWithoutImage } from './series-story-data'
 
 const meta = preview.meta({

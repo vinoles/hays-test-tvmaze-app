@@ -1,6 +1,6 @@
 import preview from '../../../../../.storybook/preview'
 import { Card } from '@/components/ui/Card'
-import { SeriesImage } from '../SeriesImage'
+import { SeriesImage } from '@/modules/series/components/SeriesImage'
 import { seriesSummary, seriesWithoutImage } from './series-story-data'
 import './series-image.stories.css'
 

@@ -1,5 +1,5 @@
 import preview from '../../../../.storybook/preview'
-import { Badge } from '../Badge'
+import { Badge } from '@/components/ui/Badge'
 
 const meta = preview.meta({
   component: Badge,

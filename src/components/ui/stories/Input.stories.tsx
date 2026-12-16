@@ -1,6 +1,6 @@
 import preview from '../../../../.storybook/preview'
 import { expect } from 'storybook/test'
-import { Input } from '../Input'
+import { Input } from '@/components/ui/Input'
 
 const meta = preview.meta({
   component: Input,
