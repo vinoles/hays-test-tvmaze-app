@@ -4,6 +4,7 @@ import {
   type ApiSeries,
 } from './series.schemas'
 import { env } from '@/config/env'
+import { getJson } from '@/lib/apiClient'
 import type {
   SeriesDetail,
   SeriesSummary,
@@ -52,31 +53,10 @@ function mapApiSeriesDetail(series: ApiSeries): SeriesDetail {
   }
 }
 
-async function fetchApiResponse(path: string, fallbackMessage: string) {
-  const response = await fetch(`${env.apiUrl}${path}`)
-  const payload: unknown = await response.json().catch(() => null)
-
-  if (!response.ok) {
-    if (
-      typeof payload === 'object' &&
-      payload !== null &&
-      'message' in payload &&
-      typeof payload.message === 'string'
-    ) {
-      throw new Error(payload.message)
-    }
-
-    throw new Error(fallbackMessage)
-  }
-
-  return payload
-}
-
 export async function searchSeries(query: string): Promise<SeriesSummary[]> {
   const normalizedQuery = query.trim()
-  const payload = await fetchApiResponse(
-    `/series?search=${encodeURIComponent(normalizedQuery)}`,
-    'No se pudo completar la búsqueda.',
+  const payload = await getJson<unknown>(
+    `${env.apiUrl}/series?search=${encodeURIComponent(normalizedQuery)}`,
   )
   const parsed = apiSearchResponseSchema.safeParse(payload)
 
@@ -88,9 +68,8 @@ export async function searchSeries(query: string): Promise<SeriesSummary[]> {
 }
 
 export async function getSeriesDetail(id: string): Promise<SeriesDetail> {
-  const payload = await fetchApiResponse(
-    `/series/${encodeURIComponent(id)}`,
-    'No se pudo cargar la serie.',
+  const payload = await getJson<unknown>(
+    `${env.apiUrl}/series/${encodeURIComponent(id)}`,
   )
   const parsed = apiDetailResponseSchema.safeParse(payload)
 
