@@ -19,11 +19,7 @@ export function SeriesSearchPage() {
           Busca por nombre y descubre información sobre tus series favoritas.
         </p>
       </section>
-      <SeriesSearch
-        value={query}
-        onChange={setQuery}
-        onSubmit={() => setQuery(query.trim())}
-      />
+      <SeriesSearch value={query} onChange={setQuery} />
       {isLoading ? <LoadingState label="Buscando series" /> : null}
       {error ? <ErrorState message={error} onRetry={retry} /> : null}
       {!isLoading && !error && !query.trim() ? (

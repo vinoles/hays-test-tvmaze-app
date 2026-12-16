@@ -213,12 +213,7 @@ input {
 }
 
 .series-search__controls {
-  display: flex;
-  gap: 12px;
-}
-
-.series-search__controls .input {
-  flex: 1;
+  max-width: 720px;
 }
 
 .series-grid {
@@ -362,14 +357,9 @@ input {
     padding-block: 28px;
   }
 
-  .series-search__controls,
   .series-detail__hero {
     grid-template-columns: 1fr;
     flex-direction: column;
-  }
-
-  .series-search__controls .button {
-    width: 100%;
   }
 
   .series-detail__facts {
