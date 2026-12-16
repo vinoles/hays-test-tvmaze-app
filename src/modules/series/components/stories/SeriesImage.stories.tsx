@@ -13,10 +13,10 @@ export const Available = meta.story({
   args: {
     image: seriesSummary.image,
     seriesName: seriesSummary.name,
-    className: 'story-series-image',
+    className: 'series-card__image',
   },
   render: (args) => (
-    <Card className="story-series-image-card">
+    <Card className="series-card story-series-image-frame">
       <SeriesImage {...args} />
     </Card>
   ),
@@ -26,10 +26,10 @@ export const Fallback = meta.story({
   args: {
     image: seriesWithoutImage.image,
     seriesName: seriesWithoutImage.name,
-    className: 'story-series-image',
+    className: 'series-card__image',
   },
   render: (args) => (
-    <Card className="story-series-image-card">
+    <Card className="series-card story-series-image-frame">
       <SeriesImage {...args} />
     </Card>
   ),
