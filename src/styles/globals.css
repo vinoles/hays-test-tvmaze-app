@@ -222,6 +222,33 @@ input {
   gap: 20px;
 }
 
+.series-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+.series-pagination label {
+  font-weight: 700;
+}
+
+.series-pagination select {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  padding: 8px 10px;
+}
+
+.series-pagination__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .series-card {
   overflow: hidden;
   transition:
@@ -364,6 +391,16 @@ input {
 
   .series-detail__facts {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .series-pagination {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .series-pagination__controls {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 

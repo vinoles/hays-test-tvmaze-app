@@ -2,13 +2,32 @@ import { EmptyState } from '../components/feedback/EmptyState'
 import { ErrorState } from '../components/feedback/ErrorState'
 import { LoadingState } from '../components/feedback/LoadingState'
 import { SeriesGrid } from '../modules/series/components/SeriesGrid'
+import { SeriesPagination } from '../modules/series/components/SeriesPagination'
 import { SeriesSearch } from '../modules/series/components/SeriesSearch'
 import { useSeriesSearch } from '../modules/series'
 import { useState } from 'react'
 
 export function SeriesSearchPage() {
   const [query, setQuery] = useState('')
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
   const { data, isLoading, error, retry } = useSeriesSearch(query)
+  const totalPages = Math.max(1, Math.ceil((data?.length ?? 0) / pageSize))
+  const currentPage = Math.min(page, totalPages)
+  const visibleSeries = data?.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize,
+  )
+
+  function handleQueryChange(value: string) {
+    setQuery(value)
+    setPage(1)
+  }
+
+  function handlePageSizeChange(value: number) {
+    setPageSize(value)
+    setPage(1)
+  }
 
   return (
     <>
@@ -19,7 +38,7 @@ export function SeriesSearchPage() {
           Busca por nombre y descubre información sobre tus series favoritas.
         </p>
       </section>
-      <SeriesSearch value={query} onChange={setQuery} />
+      <SeriesSearch value={query} onChange={handleQueryChange} />
       {isLoading ? <LoadingState label="Buscando series" /> : null}
       {error ? <ErrorState message={error} onRetry={retry} /> : null}
       {!isLoading && !error && !query.trim() ? (
@@ -34,8 +53,21 @@ export function SeriesSearchPage() {
           message={`No encontramos series para “${query.trim()}”.`}
         />
       ) : null}
-      {!isLoading && !error && data && data.length > 0 ? (
-        <SeriesGrid series={data} />
+      {!isLoading &&
+      !error &&
+      query.trim() &&
+      visibleSeries &&
+      visibleSeries.length > 0 ? (
+        <>
+          <SeriesPagination
+            page={currentPage}
+            pageSize={pageSize}
+            totalItems={data?.length ?? 0}
+            onPageChange={setPage}
+            onPageSizeChange={handlePageSizeChange}
+          />
+          <SeriesGrid series={visibleSeries} />
+        </>
       ) : null}
     </>
   )
