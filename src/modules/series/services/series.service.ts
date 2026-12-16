@@ -26,33 +26,6 @@ function mapApiSeries(series: ApiSeries): SeriesSummary {
   }
 }
 
-function getRecordName(record: Record<string, unknown> | null) {
-  return typeof record?.name === 'string' ? record.name : undefined
-}
-
-function mapApiSeriesDetail(series: ApiSeries): SeriesDetail {
-  return {
-    ...mapApiSeries(series),
-    type: series.type ?? 'Serie',
-    language: series.language ?? undefined,
-    status: series.status ?? undefined,
-    runtime: series.runtime ?? undefined,
-    averageRuntime: series.average_runtime ?? undefined,
-    premiered: series.premiered ?? undefined,
-    ended: series.ended ?? undefined,
-    officialSite: series.official_site ?? undefined,
-    network: getRecordName(series.network),
-    webChannel: getRecordName(series.web_channel),
-    schedule: series.schedule?.time
-      ? `${series.schedule.time}${
-          series.schedule.days?.length
-            ? ` (${series.schedule.days.join(', ')})`
-            : ''
-        }`
-      : undefined,
-  }
-}
-
 export async function searchSeries(query: string): Promise<SeriesSummary[]> {
   const normalizedQuery = query.trim()
   const payload = await getJson<unknown>(
@@ -64,7 +37,7 @@ export async function searchSeries(query: string): Promise<SeriesSummary[]> {
     throw new Error('El servidor devolvió una respuesta inválida.')
   }
 
-  return parsed.data.data.map(mapApiSeries)
+  return parsed.data.map(mapApiSeries)
 }
 
 export async function getSeriesDetail(id: string): Promise<SeriesDetail> {
@@ -77,5 +50,5 @@ export async function getSeriesDetail(id: string): Promise<SeriesDetail> {
     throw new Error('El servidor devolvió una respuesta inválida.')
   }
 
-  return mapApiSeriesDetail(parsed.data.data)
+  return parsed.data
 }
