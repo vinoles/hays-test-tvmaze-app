@@ -4,12 +4,47 @@ Frontend React + TypeScript para buscar series y consultar su detalle.
 
 ## Desarrollo
 
+El frontend consume el backend Laravel de `tvmaze-api`, que debe estar
+arrancado antes de iniciar la aplicación.
+
+1. Configura la URL del backend:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+2. Instala dependencias y arranca Vite:
+
 ```bash
 npm install
 npm run dev
 ```
 
-La aplicación está disponible en la URL que indique Vite.
+La aplicación está disponible en la URL que indique Vite, normalmente
+`http://localhost:5173`.
+
+### URL del backend
+
+`.env.local` define `VITE_API_URL`. Puedes usar el backend mediante
+`localhost`:
+
+```dotenv
+VITE_API_URL=http://localhost:8000/api
+```
+
+O mediante el dominio local opcional `tvmaze.local`:
+
+```bash
+sudo sh -c "echo '127.0.0.1 tvmaze.local' >> /etc/hosts"
+```
+
+```dotenv
+VITE_API_URL=http://tvmaze.local:8000/api
+```
+
+El puerto debe coincidir con `FORWARD_APP_PORT` configurado en el backend. Por
+ejemplo, con la configuración anterior la API está disponible en
+`http://tvmaze.local:8000/api`.
 
 ## Comandos
 
