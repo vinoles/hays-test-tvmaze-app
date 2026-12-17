@@ -106,6 +106,19 @@ import { Badge } from '@/components/ui/Badge'
 
 ## Storybook
 
+Para abrir el catálogo de componentes en desarrollo:
+
+```bash
+npm run storybook
+```
+
+Storybook estará disponible en [http://127.0.0.1:6006](http://127.0.0.1:6006)
+(equivalente a `http://localhost:6006`). Para generar una versión estática:
+
+```bash
+npm run build-storybook
+```
+
 Las stories están colocadas junto a los componentes y cubren los primitives
 globales de `components/ui`, los estados de `components/feedback` y los
 componentes del módulo `series`. Storybook permite revisar visualmente estados
