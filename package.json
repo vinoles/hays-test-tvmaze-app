@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:unit": "VITE_API_URL=http://localhost:8000/api vitest run --project unit",
+    "test:unit": "vitest run --project unit",
     "prepare": "git config core.hooksPath githooks",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",

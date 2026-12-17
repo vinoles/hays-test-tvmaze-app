@@ -1,4 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest'
+import { env } from '@/config/env'
 import { getSeriesDetail, searchSeries } from './series.service'
 
 const seriesPayload = {
@@ -42,9 +43,7 @@ test('searches and maps a series response', async () => {
       image: undefined,
     }),
   ])
-  expect(fetchMock).toHaveBeenCalledWith(
-    'http://localhost:8000/api/series?search=girls',
-  )
+  expect(fetchMock).toHaveBeenCalledWith(`${env.apiUrl}/series?search=girls`)
 })
 
 test('loads and maps a series detail response', async () => {
@@ -61,5 +60,5 @@ test('loads and maps a series detail response', async () => {
     type: 'Scripted',
     network: 'HBO',
   })
-  expect(fetchMock).toHaveBeenCalledWith('http://localhost:8000/api/series/139')
+  expect(fetchMock).toHaveBeenCalledWith(`${env.apiUrl}/series/139`)
 })
