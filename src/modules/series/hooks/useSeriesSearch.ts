@@ -13,12 +13,12 @@ export function useSeriesSearch(query: string): {
   const queryResult = useQuery({
     queryKey: ['series', 'search', debouncedQuery],
     queryFn: () => searchSeries(debouncedQuery),
-    enabled: Boolean(debouncedQuery),
+    enabled: debouncedQuery.length >= 2,
   })
 
   return {
-    data: debouncedQuery ? (queryResult.data ?? null) : [],
-    isLoading: debouncedQuery ? queryResult.isLoading : false,
+    data: debouncedQuery.length >= 2 ? (queryResult.data ?? null) : [],
+    isLoading: debouncedQuery.length >= 2 ? queryResult.isLoading : false,
     error:
       queryResult.error instanceof Error ? queryResult.error.message : null,
     retry: () => void queryResult.refetch(),

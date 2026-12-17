@@ -14,6 +14,7 @@ export function SeriesIndexPage() {
   const [pageSize, setPageSize] = useState(10)
   const query = searchParams.get('search') ?? ''
   const { data, isLoading, error, retry } = useSeriesSearch(query)
+  const isQueryTooShort = query.trim().length === 1
   const totalPages = Math.max(1, Math.ceil((data?.length ?? 0) / pageSize))
   const currentPage = Math.min(page, totalPages)
   const visibleSeries = data?.slice(
@@ -53,7 +54,17 @@ export function SeriesIndexPage() {
           message="Busca por nombre y descubre información sobre tus series favoritas."
         />
       ) : null}
-      {!isLoading && !error && query.trim() && data?.length === 0 ? (
+      {!isLoading && !error && isQueryTooShort ? (
+        <EmptyState
+          title="Búsqueda demasiado corta"
+          message="Escribe al menos 2 caracteres para buscar una serie."
+        />
+      ) : null}
+      {!isLoading &&
+      !error &&
+      query.trim() &&
+      !isQueryTooShort &&
+      data?.length === 0 ? (
         <EmptyState
           title="Sin resultados"
           message={`No encontramos series para “${query.trim()}”.`}
