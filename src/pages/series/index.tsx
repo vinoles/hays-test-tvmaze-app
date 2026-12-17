@@ -11,7 +11,7 @@ import { useState } from 'react'
 export function SeriesIndexPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(10)
+  const [pageSize, setPageSize] = useState(5)
   const query = searchParams.get('search') ?? ''
   const { data, isLoading, error, retry } = useSeriesSearch(query)
   const isQueryTooShort = query.trim().length === 1

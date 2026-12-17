@@ -20,5 +20,5 @@ export const LastPage = meta.story({
 })
 
 export const LargePageSize = meta.story({
-  args: { page: 1, pageSize: 100, totalItems: 50 },
+  args: { page: 1, pageSize: 20, totalItems: 50 },
 })

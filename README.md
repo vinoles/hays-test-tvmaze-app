@@ -67,8 +67,9 @@ el formato antes de cada commit.
 - Cualquier otra ruta: página de no encontrado.
 
 La búsqueda se ejecuta automáticamente al escribir, con debounce. Los
-resultados permiten elegir `5`, `10`, `20`, `50` o `100` series por página y
-avanzar o retroceder desde los controles superior e inferior del listado.
+resultados permiten elegir `5`, `10` o `20` series por página, usando `5` por
+defecto, y avanzar o retroceder desde los controles superior e inferior del
+listado.
 
 ## Estructura
 
