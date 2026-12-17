@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test:unit": "vitest run --project unit",
     "prepare": "git config core.hooksPath githooks",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",

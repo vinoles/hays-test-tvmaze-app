@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/Button'
 
-const pageSizeOptions = [5, 10, 20, 50, 100]
+const pageSizeOptions = [5, 10, 20]
 
 type SeriesPaginationProps = {
   page: number
