@@ -23,6 +23,16 @@ npm run dev
 La aplicación está disponible en la URL que indique Vite, normalmente
 `http://localhost:5173`.
 
+Si has configurado `tvmaze.local` en `/etc/hosts` y quieres que Vite muestre
+ese dominio, cambia `VITE_DEV_HOST` en `.env.local`:
+
+```dotenv
+VITE_DEV_HOST=tvmaze.local
+```
+
+Después ejecuta el mismo `npm run dev`. La aplicación estará disponible en
+`http://tvmaze.local:5173`. Si no defines la variable, Vite usa `localhost`.
+
 ### URL del backend
 
 `.env.local` define `VITE_API_URL`. Puedes usar el backend mediante
