@@ -63,6 +63,7 @@ npm run lint          # ESLint con reglas type-aware
 npm run format        # Formatear el proyecto
 npm run format:check  # Comprobar formato
 npm run build         # Compilar y generar producción
+npm run test:unit     # Ejecutar los tests funcionales mínimos
 npm run storybook     # Abrir el catálogo de componentes
 npm run build-storybook # Generar Storybook estático
 ```
